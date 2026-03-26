@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeStore - Tu tienda de bicicletas</title>
+    <link rel="stylesheet" href="styles1.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <!-- <i class="fas fa-bicycle"></i> -->
+                <h1>BikeStore</h1>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" id="searchInput" placeholder="Buscar bicicletas...">
+                <button id="searchBtn" class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            
+            <div class="nav-actions">
+                <select id="categoryFilter" class="category-filter">
+                    <option value="">Todas las categorías</option>
+                    <option value="mountain">Mountain Bike</option>
+                    <option value="road">Road Bike</option>
+                    <option value="city">City Bike</option>
+                    <option value="electric">Eléctrica</option>
+                </select>
+                
+                <button id="cartBtn" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cartCount" class="cart-count">0</span>
+                </button>
+                
+                <div class="user-actions">
+                    <button id="loginBtn" class="btn btn-secondary">Iniciar Sesión</button>
+                    <button id="registerBtn" class="btn btn-primary">Registrarse</button>
+                    <div id="userInfo" class="user-info" style="display: none;">
+                        <span id="userName"></span>
+                        <button id="logoutBtn" class="btn btn-outline">Cerrar Sesión</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="admin-panel" style="display: none;">
+            <!-- <div id="gestion_usuarios">
+                <button id="gestio-btn">Gestion de Usuarios</button>
+            </div> -->
+            <div class="admin-header">
+                <h3>Panel de Administración</h3>
+                <button id="addProductBtn" class="btn btn-primary">Agregar Producto</button>
+                <button id="reporteVentasBtn" class="btn btn-primary">Reporte de Ventas</button>
+                <button id="createUserBtn" class="btn btn-primary">Crear Usuario</button>
+                
+            </div>
+            <div id="adminProducts" class="admin-products">
+                <!-- Admin products will be listed here -->
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <!-- <section id="heroSection" class="hero">
+            <div class="hero-content">
+                <h2>Encuentra tu bicicleta perfecta</h2>
+                <p>Descubre nuestra amplia selección de bicicletas para todos los terrenos y estilos</p>
+                <button class="btn btn-primary btn-large hero-btn">Ver Catálogo</button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-bicycle"></i>
+            </div>
+        </section> -->
+
+        <!-- Featured Products -->
+        <section id="featuredSection" class="featured-section">
+            <h1>Productos Destacados</h1>
+            <br>
+            <div id="featuredProducts" class="products-grid"></div>
+        </section>
+
+        <!-- All Products -->
+        <section id="productsSection" class="products-section">
+            <div class="section-header">
+                <h3>Catálogo Completo</h3>
+                <div class="filters">
+                    <select id="sortFilter">
+                        <option value="name">Ordenar por nombre</option>
+                        <option value="price-asc">Precio: menor a mayor</option>
+                        <option value="price-desc">Precio: mayor a menor</option>
+                        <option value="stock">Stock disponible</option>
+                    </select>
+                </div>
+            </div>
+            <div id="productsGrid" class="products-grid"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>BikeStore</h4>
+                <p>Tu tienda de confianza para encontrar la bicicleta perfecta.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Productos</a></li>
+                    <li><a href="#">Contacto</a></li>
+                    <!-- <li><a href="#">Sobre nosotros</a></li> -->
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="#">Mountain Bike</a></li>
+                    <li><a href="#">Road Bike</a></li>
+                    <li><a href="#">City Bike</a></li>
+                    <li><a href="#">Eléctricas</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="fas fa-phone"></i> +57 3127198624</p>
+                <p><i class="fas fa-envelope"></i> bikestore@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Carrera 12 # 5 - 04 Candelaria Valle</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 BikeStore. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Iniciar Sesión</h3>
+                <button class="close-btn" id="closeLoginModal">&times;</button>
+            </div>
+            <form id="loginForm" class="modal-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+            <div id="loginMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Registrarse</h3>
+                <button class="close-btn" id="closeRegisterModal">&times;</button>
+            </div>
+            <form id="registerForm" class="modal-form">
+                <div class="form-group">
+                    <label for="registerName">Nombre:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerLastName">Apellido:</label>
+                    <input type="text" id="registerLastName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Teléfono:</label>
+                    <input type="number" id="registerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group" id="register">
+                    <label for="registerRol">Rol:</label>
+                    <select id="registerRol" required>
+                        <option value="cliente">Cliente</option>
+                        <option value="admin">Administrador</option>
+                        <option value="super_usuario">Super Usuario</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Confirmar Contraseña:</label>
+                    <input type="password" id="registerConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrarse</button>
+            </form>
+            <div id="registerMessage" class="message"></div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <div class="modal-header">
+                <h3>Carrito de Compras</h3>
+                <button class="close-btn" id="closeCartModal">&times;</button>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Los artículos del carrito se agregarán dinámicamente aquí --> 
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn btn-primary">Completar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de gestión de productos (administrador/superusuario) -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Agregar Producto</h3>
+                <button class="close-btn" id="closeProductModal">&times;</button>
+            </div>
+            <form id="productForm" class="modal-form">
+                <div class="form-group">
+                    <label for="productName">Nombre:</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Descripción:</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Categoría:</label>
+                    <select id="productCategory" required>
+                        <option value="mountain">Mountain Bike</option>
+                        <option value="road">Road Bike</option>
+                        <option value="city">City Bike</option>
+                        <option value="electric">Eléctrica</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Precio:</label>
+                        <input type="number" id="productPrice" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productEntradas">Entradas (Stock):</label>
+                        <input type="number" id="productEntradas" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Imagen:</label>
+                    <input type="file" id="productImage" accept="image/*">
+                    <img id="previewImagen" style="max-width: 200px; display: none;">
+                </div>
+                <button type="submit" class="btn btn-primary">Guardar Producto</button>
+            </form>
+            <div id="productMessage" class="message"></div>
+        </div>
+    </div>
+        
+        <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "sourceFile": "README.md",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1774469614421,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1774469614421,
+            "name": "Commit-0",
+            "content": "# Bike Store Ecommerce\r\n\r\n## Descripción\r\nEste proyecto es una aplicación full-stack para una tienda de e-commerce de bicicletas. Incluye un backend desarrollado con Node.js y Express, y un frontend básico con HTML, CSS y JavaScript. La aplicación permite gestionar usuarios, productos, ventas y autenticación.\r\n\r\n## Tecnologías Utilizadas\r\n- **Backend**: Node.js, Express.js\r\n- **Base de Datos**: MySQL\r\n- **Autenticación**: JWT (JSON Web Tokens), bcrypt para hashing de contraseñas\r\n- **Subida de Archivos**: Multer\r\n- **Otros**: CORS, dotenv para variables de entorno\r\n- **Frontend**: HTML, CSS, JavaScript\r\n\r\n## Instalación\r\n1. Clona el repositorio:\r\n   ```\r\n   git clone https://github.com/tu-usuario/bike-store-ecommerce.git\r\n   cd bike-store-ecommerce\r\n   ```\r\n\r\n2. Instala las dependencias:\r\n   ```\r\n   npm install\r\n   ```\r\n\r\n3. Configura la base de datos:\r\n   - Asegúrate de tener MySQL instalado.\r\n   - Ejecuta el script `BaseDatos/bike.sql` para crear la base de datos y tablas.\r\n\r\n4. Configura las variables de entorno:\r\n   - Crea un archivo `.env` en la raíz del proyecto con las siguientes variables:\r\n     ```\r\n     DB_HOST=localhost\r\n     DB_USER=tu_usuario\r\n     DB_PASSWORD=tu_contraseña\r\n     DB_NAME=bike_store\r\n     JWT_SECRET=tu_secreto_jwt\r\n     PORT=3000\r\n     ```\r\n\r\n5. Inicia el servidor:\r\n   - Para desarrollo: `npm run dev`\r\n   - Para producción: `npm start`\r\n\r\n## Uso\r\n- Accede al frontend en `http://localhost:3000` (o el puerto configurado).\r\n- La aplicación permite registrar usuarios, iniciar sesión, gestionar productos, subir imágenes y realizar ventas.\r\n\r\n## Estructura del Proyecto\r\n```\r\nBike_Store-Ecommerce/\r\n├── BaseDatos/\r\n│   └── bike.sql\r\n├── src/\r\n│   ├── app.js\r\n│   ├── config/\r\n│   │   └── db.js\r\n│   ├── controllers/\r\n│   │   ├── auth.controller.js\r\n│   │   ├── crud.controller.js\r\n│   │   └── imagenes.controller.js\r\n│   ├── dependencias/\r\n│   │   └── dependencias.txt\r\n│   ├── frontend/\r\n│   │   ├── index.html\r\n│   │   ├── script.js\r\n│   │   ├── styles.css\r\n│   │   └── styles1.css\r\n│   │   └── img/\r\n│   ├── middlewares/\r\n│   │   └── uploads.js\r\n│   └── routes/\r\n│       ├── auth.routes.js\r\n│       ├── detalles_venta.routes.js\r\n│       ├── imagenes.routes.js\r\n│       ├── personas.routes.js\r\n│       ├── productos.routes.js\r\n│       ├── users.routes.js\r\n│       └── ventas.routes.js\r\n├── package.json\r\n├── server.js\r\n└── README.md\r\n```\r\n\r\n## Contribución\r\n1. Haz un fork del proyecto.\r\n2. Crea una rama para tu feature: `git checkout -b feature/nueva-funcionalidad`\r\n3. Haz commit de tus cambios: `git commit -m 'Agrega nueva funcionalidad'`\r\n4. Push a la rama: `git push origin feature/nueva-funcionalidad`\r\n5. Abre un Pull Request.\r\n\r\n## Licencia\r\nEste proyecto está bajo la Licencia ISC."
+        }
+    ]
+}
